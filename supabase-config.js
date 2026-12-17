@@ -1,6 +1,6 @@
 (() => {
-  const projectUrl = "YOUR_SUPABASE_PROJECT_URL";
-  const publishableKey = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+  const projectUrl = "https://bfleslltpymotupiagdz.supabase.co";
+  const publishableKey = "sb_publishable_2Q32GrZtmE8bziYynrMSDg_n28DEPRn";
   const configured = projectUrl.startsWith("https://") &&
     !projectUrl.startsWith("YOUR_") &&
     publishableKey.trim() !== "" &&
