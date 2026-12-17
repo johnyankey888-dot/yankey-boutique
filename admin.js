@@ -1,14 +1,35 @@
 const KEY="yb_products_v2";
-const ADMIN_PASSWORD="Yankey@2026"; // CHANGE THIS before publishing. This demo login is not secure server-side authentication.
+const ADMIN_PASSWORD_HASH="b3d6d6db3f033ba957fa7b8a592b18ed37264a18bd417684ab252746bb6f2f98";
+const ADMIN_SESSION="yb_admin_session";
 let photoData="";
 const $=id=>document.getElementById(id);
+async function passwordHash(value){
+ if(!window.crypto?.subtle) throw new Error("Secure browser crypto is unavailable.");
+ const bytes=new TextEncoder().encode(value);
+ const digest=await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
 function getProducts(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[]}catch{return []}}
 function saveProducts(p){localStorage.setItem(KEY,JSON.stringify(p));renderInventory()}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function gh(v){return "GH₵ "+Number(v).toFixed(2)}
-$("loginForm").addEventListener("submit",e=>{e.preventDefault();if($("password").value===ADMIN_PASSWORD){sessionStorage.setItem("yb_admin_ok","yes");showDashboard()}else{$("loginError").textContent="Incorrect password. Please try again."}});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  const hash=await passwordHash($("password").value);
+  if(hash===ADMIN_PASSWORD_HASH){
+   sessionStorage.setItem(ADMIN_SESSION,ADMIN_PASSWORD_HASH);
+   $("password").value="";
+   showDashboard();
+  }else{
+   $("loginError").textContent="Incorrect password. Please try again.";
+  }
+ }catch{
+  $("loginError").textContent="Unable to verify the password in this browser. Open the site through Live Server.";
+ }
+});
 function showDashboard(){ $("loginPanel").hidden=true;$("dashboard").hidden=false;renderInventory()}
-function logout(){$("dashboard").hidden=true;$("loginPanel").hidden=false;$("password").value="";sessionStorage.removeItem("yb_admin_ok")}
+function logout(){$("dashboard").hidden=true;$("loginPanel").hidden=false;$("password").value="";sessionStorage.removeItem(ADMIN_SESSION)}
 $("logout").addEventListener("click",logout);
 function clearForm(){ $("productForm").reset();$("productId").value="";photoData="";$("photoPreview").textContent="Photo preview";$("formTitle").textContent="Add a product";$("available").checked=true}
 $("resetForm").addEventListener("click",clearForm);
@@ -18,4 +39,4 @@ function renderInventory(){const products=getProducts();$("productCount").textCo
 window.editProduct=id=>{const p=getProducts().find(x=>x.id===id);if(!p)return;$("productId").value=p.id;$("name").value=p.name;$("price").value=p.price;$("cat").value=p.category;$("description").value=p.description||"";$("available").checked=p.available;photoData=p.image||"";$("photoPreview").innerHTML=photoData?`<img src="${photoData}" alt="Preview">`:"Photo preview";$("formTitle").textContent="Edit product";window.scrollTo({top:0,behavior:"smooth"})};
 window.deleteProduct=id=>{if(!confirm("Delete this product?"))return;saveProducts(getProducts().filter(p=>p.id!==id))};
 $("adminSearch").addEventListener("input",renderInventory);
-if(sessionStorage.getItem("yb_admin_ok")==="yes")showDashboard();
+if(sessionStorage.getItem(ADMIN_SESSION)===ADMIN_PASSWORD_HASH)showDashboard();
