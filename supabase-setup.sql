@@ -118,3 +118,5 @@ using (bucket_id = 'product-images' and public.is_store_admin());
 -- insert into public.admin_users (user_id)
 -- select id from auth.users where email = 'admin@example.com'
 -- on conflict do nothing;
+
+notify pgrst, 'reload schema';
