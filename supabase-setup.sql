@@ -119,10 +119,15 @@ on storage.objects for delete
 to authenticated
 using (bucket_id = 'product-images' and public.is_store_admin());
 
--- After creating the admin user in Supabase Authentication, replace the email
--- and run this query to grant that account dashboard access:
--- insert into public.admin_users (user_id)
--- select id from auth.users where email = 'admin@example.com'
--- on conflict do nothing;
+insert into public.admin_users (user_id)
+select id
+from auth.users
+where lower(email) = lower('johnyankey888@gmail.com')
+on conflict (user_id) do nothing;
 
 notify pgrst, 'reload schema';
+
+select u.email, (a.user_id is not null) as authorized
+from auth.users u
+left join public.admin_users a on a.user_id = u.id
+where lower(u.email) = lower('johnyankey888@gmail.com');
