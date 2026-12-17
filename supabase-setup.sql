@@ -153,12 +153,10 @@ using (
 );
 
 insert into public.admin_users (user_id)
-select id
-from auth.users
-where lower(email) = lower('johnyankey888@gmail.com')
+values ('34090d16-a748-4686-a3c3-c29f39514910'::uuid)
 on conflict (user_id) do nothing;
 
 select u.email, (a.user_id is not null) as authorized
 from auth.users u
 left join public.admin_users a on a.user_id = u.id
-where lower(u.email) = lower('johnyankey888@gmail.com');
+where u.id = '34090d16-a748-4686-a3c3-c29f39514910'::uuid;
