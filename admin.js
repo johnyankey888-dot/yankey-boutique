@@ -1,5 +1,5 @@
 const KEY="yb_products_v2";
-const ADMIN_PASSWORD_HASH="b3d6d6db3f033ba957fa7b8a592b18ed37264a18bd417684ab252746bb6f2f98";
+const ADMIN_PASSWORD_HASH="5803c56842757801fed26060ed877480634f0f43e3f5a2489348ee755ed10dc1";
 const ADMIN_SESSION="yb_admin_session";
 let photoData="";
 const $=id=>document.getElementById(id);
