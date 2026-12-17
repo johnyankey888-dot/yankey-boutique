@@ -67,13 +67,19 @@ on public.products for delete
 to authenticated
 using (public.is_store_admin());
 
-insert into public.products (id, name, price, category, description, available)
-values
-  ('00000000-0000-4000-8000-000000000001', 'Classic Streetwear Tee', 180, 'T-shirts', 'A clean everyday style.', true),
-  ('00000000-0000-4000-8000-000000000002', 'Premium Denim Jeans', 320, 'Jeans', 'A versatile denim look.', true),
-  ('00000000-0000-4000-8000-000000000003', 'Everyday Sneakers', 450, 'Sneakers', 'Comfort meets street style.', true),
-  ('00000000-0000-4000-8000-000000000004', 'Urban Shorts', 220, 'Shorts', 'Easy style for every day.', true)
-on conflict (id) do nothing;
+insert into public.products (name, price, category, description, available)
+select seed.name, seed.price, seed.category, seed.description, seed.available
+from (values
+  ('Classic Streetwear Tee', 180, 'T-shirts', 'A clean everyday style.', true),
+  ('Premium Denim Jeans', 320, 'Jeans', 'A versatile denim look.', true),
+  ('Everyday Sneakers', 450, 'Sneakers', 'Comfort meets street style.', true),
+  ('Urban Shorts', 220, 'Shorts', 'Easy style for every day.', true)
+) as seed(name, price, category, description, available)
+where not exists (
+  select 1
+  from public.products
+  where name = seed.name and category = seed.category
+);
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
