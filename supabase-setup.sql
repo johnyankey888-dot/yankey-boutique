@@ -158,8 +158,6 @@ from auth.users
 where lower(email) = lower('johnyankey888@gmail.com')
 on conflict (user_id) do nothing;
 
-notify pgrst, 'reload schema';
-
 select u.email, (a.user_id is not null) as authorized
 from auth.users u
 left join public.admin_users a on a.user_id = u.id
