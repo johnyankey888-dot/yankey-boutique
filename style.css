@@ -5,3 +5,211 @@
 .admin-body{background:#f3f6fa;min-height:100vh}.admin-main{max-width:1200px;margin:45px auto;padding:0 24px}.login-card{max-width:430px;margin:70px auto;background:#fff;padding:36px;box-shadow:0 18px 55px #0a234015;border-top:4px solid var(--gold)}.login-card h1,.dash-head h1{font-size:38px}.login-card>p:not(.eyebrow){color:var(--muted);font-size:13px}.login-card form{margin:25px 0}.login-card small{color:#7c8796;line-height:1.7}.login-card code{color:var(--blue)}label{display:block;font-size:12px;font-weight:700;margin:0 0 15px}label input:not([type=checkbox]),label textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #dce2ea;border-radius:3px;font:inherit;font-size:13px}label input:focus,label textarea:focus{outline:1px solid var(--blue2)}.full{width:100%}.error{color:#b3261e;font-size:12px}.success{color:#1b7b48;font-size:12px}.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.dash-head h1{margin-bottom:8px}.dash-head p:not(.eyebrow){font-size:13px;color:var(--muted)}.stats{display:flex;gap:14px;margin-bottom:25px}.stats div{background:#fff;padding:17px 25px;min-width:150px;border:1px solid #e6eaf0}.stats small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}.stats strong{font:700 28px 'Playfair Display';color:var(--blue)}.admin-layout{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}.editor,.inventory{background:#fff;padding:25px;border:1px solid #e6eaf0}.editor h2,.inventory h2{font:700 22px 'Playfair Display';margin:0 0 22px;color:var(--navy)}.form-row{display:flex;gap:12px}.form-row>*{flex:1;min-width:0}.check{display:flex;align-items:center;gap:9px}.photo-preview{height:130px;background:#f1f4f8;display:grid;place-items:center;color:#8793a3;font-size:12px;margin:-3px 0 16px;overflow:hidden}.photo-preview img{width:100%;height:100%;object-fit:contain}.inventory-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.inventory-head h2{margin:0}.inventory-item{display:flex;align-items:center;gap:13px;padding:14px 0;border-top:1px solid #edf0f4}.inventory-thumb{width:62px;height:62px;object-fit:cover;background:#edf1f6}.inventory-detail{flex:1;min-width:0}.inventory-detail strong{display:block;font-size:13px}.inventory-detail small{color:var(--muted);font-size:11px}.inventory-actions{display:flex;gap:7px}.mini{border:1px solid #dbe2eb;background:#fff;padding:8px 10px;border-radius:3px;font-size:11px;cursor:pointer}.mini.delete{color:#b3261e}.status{font-size:10px;color:#218454}.status.off{color:#b3261e}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:65px 8%}.hero-art{min-height:300px}.product-grid{grid-template-columns:repeat(2,1fr)}.section-heading{align-items:start;gap:20px;flex-direction:column}.about{grid-template-columns:1fr;gap:10px}.contact{align-items:flex-start;flex-direction:column}.admin-layout{grid-template-columns:1fr}}
 @media(max-width:520px){.topbar{height:auto;padding:15px 5%;align-items:flex-start}.brand{font-size:12px}.brand-mark{width:36px;height:36px}nav{gap:12px;font-size:10px;flex-wrap:wrap;justify-content:flex-end}.hero{min-height:0;padding:60px 7%}.hero-art{min-height:280px}.orbit{width:250px;height:250px}.hero-card{width:200px;height:250px}.hero-card strong{font-size:70px}.section{padding:60px 5%}.product-grid{gap:12px}.product-image{height:170px}.product-info{padding:12px}.product-info h3{font-size:13px}.filters{width:100%;flex-wrap:wrap}.filters input{flex:1;min-width:150px}.filters select{flex:1}.about,.contact{padding:55px 7%}.section h2,.about h2,.contact h2{font-size:34px}.inventory-head{align-items:flex-start;flex-direction:column}.inventory-item{flex-wrap:wrap}.inventory-actions{margin-left:75px}.admin-main{padding:0 12px}.editor,.inventory{padding:18px}.dash-head{align-items:flex-start}.stats div{flex:1}.form-row{flex-direction:column;gap:0}}
+
+/* Cinematic entrance and scroll motion */
+.hero-copy > *{
+ opacity:0;
+ transform:translateY(28px);
+ animation:cinematic-rise 900ms cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-copy .eyebrow{animation-delay:120ms}
+.hero-copy h1{animation-delay:220ms}
+.hero-copy>p:not(.eyebrow){animation-delay:360ms}
+.hero-copy .btn{animation-delay:480ms}
+.hero-art{animation:cinematic-focus 1400ms cubic-bezier(.16,1,.3,1) both}
+.hero-card{
+ animation:cinematic-card 1600ms cubic-bezier(.16,1,.3,1) both 300ms;
+ transform-origin:center bottom;
+ transition:transform 700ms cubic-bezier(.16,1,.3,1), box-shadow 700ms ease;
+}
+.hero-card:hover{transform:rotate(2deg) scale(1.025);box-shadow:28px 30px 0 #d8ad5538}
+.orbit{animation:orbit-drift 12s ease-in-out infinite alternate}
+.ticker span{display:inline-block;min-width:max-content;animation:ticker-move 18s linear infinite}
+.reveal{
+ opacity:0;
+ transform:translateY(34px);
+ transition:opacity 850ms cubic-bezier(.16,1,.3,1),transform 850ms cubic-bezier(.16,1,.3,1);
+}
+.reveal.is-visible{opacity:1;transform:none}
+.product-card{
+ opacity:0;
+ transform:translateY(24px) scale(.985);
+ transition:opacity 650ms cubic-bezier(.16,1,.3,1),transform 650ms cubic-bezier(.16,1,.3,1),box-shadow .25s;
+}
+.product-card.is-visible{opacity:1;transform:none}
+.product-card:hover{transform:translateY(-8px)}
+.product-card:hover .product-image img{transform:scale(1.055)}
+.product-image img{transition:transform 700ms cubic-bezier(.16,1,.3,1)}
+.section-heading,.about>*,.contact>*{will-change:transform,opacity}
+.topbar{transition:background 300ms ease,box-shadow 300ms ease}
+.topbar.is-scrolled{background:#ffffffed;box-shadow:0 10px 35px #071d3a18;backdrop-filter:blur(12px)}
+.btn{position:relative;overflow:hidden}
+.btn::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(110deg,transparent 20%,#ffffff45 50%,transparent 80%);
+ transform:translateX(-140%);
+ transition:transform 650ms cubic-bezier(.16,1,.3,1);
+}
+.btn:hover::after{transform:translateX(140%)}
+.login-card,.dash-head,.stats,.editor,.inventory{
+ animation:cinematic-rise 700ms cubic-bezier(.16,1,.3,1) both;
+}
+.stats{animation-delay:100ms}.admin-layout{animation:cinematic-rise 800ms cubic-bezier(.16,1,.3,1) both 180ms}
+
+@keyframes cinematic-rise{
+ from{opacity:0;transform:translateY(28px)}
+ to{opacity:1;transform:none}
+}
+@keyframes cinematic-focus{
+ from{opacity:0;filter:blur(10px);transform:scale(.94)}
+ to{opacity:1;filter:blur(0);transform:scale(1)}
+}
+@keyframes cinematic-card{
+ 0%{opacity:0;transform:translateY(80px) rotate(10deg) scale(.88)}
+ 100%{opacity:1;transform:rotate(5deg)}
+}
+@keyframes orbit-drift{
+ from{transform:scale(.96) rotate(-4deg)}
+ to{transform:scale(1.05) rotate(4deg)}
+}
+@keyframes ticker-move{
+ from{transform:translateX(100vw)}
+ to{transform:translateX(-100%)}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal,.product-card{opacity:1;transform:none}
+}
+
+/* Luxurious glitter palette and shimmer */
+:root{
+ --glitter-gold:#f8d77b;
+ --glitter-rose:#e9a9c9;
+ --glitter-blue:#86c7f3;
+ --glitter-white:#fffdf4;
+}
+body{
+ background:
+  radial-gradient(circle at 12% 18%,rgba(248,215,123,.10) 0 1px,transparent 2px),
+  radial-gradient(circle at 82% 38%,rgba(134,199,243,.10) 0 1px,transparent 2px),
+  radial-gradient(circle at 55% 75%,rgba(233,169,201,.10) 0 1px,transparent 2px),
+  #fff;
+ background-size:42px 42px,54px 54px,68px 68px;
+}
+.hero{
+ background:
+  radial-gradient(circle at 78% 22%,rgba(248,215,123,.22),transparent 12%),
+  radial-gradient(circle at 20% 75%,rgba(134,199,243,.16),transparent 17%),
+  linear-gradient(115deg,#061a35 0%,#123f78 58%,#735780 100%);
+}
+.hero::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:
+  radial-gradient(circle at 15% 20%,var(--glitter-white) 0 1px,transparent 2px),
+  radial-gradient(circle at 68% 28%,var(--glitter-gold) 0 1px,transparent 2px),
+  radial-gradient(circle at 88% 68%,var(--glitter-blue) 0 1px,transparent 2px);
+ background-size:180px 180px,210px 210px,260px 260px;
+ opacity:.45;
+ animation:glitter-drift 8s linear infinite;
+}
+.hero{position:relative}
+.hero-copy,.hero-art{position:relative;z-index:1}
+.eyebrow{color:var(--glitter-gold)}
+.hero h1 em{
+ color:transparent;
+ background:linear-gradient(100deg,#f6c768,#fff4b8,#e9a9c9,#86c7f3,#f8d77b);
+ background-size:220% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ animation:glitter-text 5s linear infinite;
+}
+.hero-card{
+ background:
+  linear-gradient(145deg,rgba(255,255,255,.94),rgba(200,223,239,.88)),
+  linear-gradient(100deg,transparent,#fff8);
+ box-shadow:22px 24px 0 rgba(248,215,123,.28),0 0 38px rgba(134,199,243,.22);
+}
+.hero-card::after{
+ content:"";
+ position:absolute;
+ width:18px;
+ height:18px;
+ right:28px;
+ bottom:76px;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:-155px -210px 0 -7px var(--glitter-gold),-40px -125px 0 -6px var(--glitter-blue),-160px 20px 0 -7px var(--glitter-rose);
+ animation:glitter-pulse 2.4s ease-in-out infinite alternate;
+}
+.ticker{
+ background:linear-gradient(90deg,#d8ad55,#f8d77b,#e9a9c9,#86c7f3,#f8d77b,#d8ad55);
+ background-size:220% 100%;
+ animation:glitter-ribbon 7s linear infinite;
+}
+.gold{
+ background:linear-gradient(135deg,#f6c768,#fff0a8,#d9a94f);
+ box-shadow:0 8px 28px rgba(248,215,123,.25);
+}
+.blue{
+ background:linear-gradient(135deg,#123f78,#1e79b9,#6eb0d8);
+ box-shadow:0 8px 22px rgba(30,90,158,.14);
+}
+.btn::after{
+ background:linear-gradient(110deg,transparent 18%,rgba(255,255,255,.88) 48%,rgba(248,215,123,.62) 52%,transparent 82%);
+}
+.product-card{
+ border-color:#edf0f4;
+}
+.product-card:hover{
+ border-color:rgba(216,173,85,.62);
+ box-shadow:0 20px 42px rgba(18,63,120,.16),0 0 22px rgba(248,215,123,.12);
+}
+.product-image{
+ background:
+  linear-gradient(135deg,rgba(134,199,243,.16),rgba(233,169,201,.12),rgba(248,215,123,.16)),
+  #eef1f5;
+}
+.about{
+ background:
+  radial-gradient(circle at 12% 30%,rgba(248,215,123,.16),transparent 18%),
+  radial-gradient(circle at 88% 70%,rgba(134,199,243,.16),transparent 18%),
+  var(--paper);
+}
+.contact{
+ background:
+  linear-gradient(135deg,rgba(255,255,255,.96),rgba(248,215,123,.08)),
+  #fff;
+}
+footer{
+ background:
+  radial-gradient(circle at 70% 20%,rgba(134,199,243,.12),transparent 22%),
+  linear-gradient(120deg,#071d3a,#123f78 65%,#4b557f);
+}
+.orbit{
+ border-color:rgba(248,215,123,.75);
+ box-shadow:0 0 0 35px rgba(134,199,243,.06),0 0 0 70px rgba(233,169,201,.04),0 0 30px rgba(248,215,123,.12);
+}
+.brand-mark{
+ background:linear-gradient(135deg,#071d3a,#123f78);
+ box-shadow:0 0 18px rgba(248,215,123,.15);
+}
+@keyframes glitter-text{
+ to{background-position:220% center}
+}
+@keyframes glitter-ribbon{
+ to{background-position:220% center}
+}
+@keyframes glitter-pulse{
+ from{transform:scale(.75) rotate(0);opacity:.35}
+ to{transform:scale(1.12) rotate(18deg);opacity:1}
+}
+@keyframes glitter-drift{
+ from{background-position:0 0,0 0,0 0}
+ to{background-position:180px 180px,-210px 210px,260px -260px}
+}
