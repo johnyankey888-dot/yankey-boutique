@@ -6,6 +6,8 @@ WHAT IS INCLUDED
 - admin.html: admin dashboard for adding, editing and deleting products.
 - style.css: responsive blue, white, black and gold design.
 - store.js / admin.js: product display and dashboard functions.
+- supabase-config.js: Supabase project URL and public key configuration.
+- supabase-setup.sql: products, admin authorization, storage, and access policies.
 
 WHATSAPP ORDER LINES
 - +233 24 331 9797
@@ -18,20 +20,28 @@ HOW TO OPEN
 4. Right-click index.html and choose "Open with Live Server".
 5. Open the Admin link at the top, or visit admin.html.
 
-ADMIN DEMO LOGIN
-Password: Yankey@2026
-Change ADMIN_PASSWORD in admin.js before sharing the site.
+ADMIN LOGIN
+The public website has an Admin link that opens admin.html when both files are hosted together.
+The dashboard URL is admin.html.
+Admin sign-in uses a Supabase Auth email and password. Store changes are saved in Supabase
+and appear on the shop page for all visitors.
 
-IMPORTANT: WHAT THIS VERSION DOES AND DOES NOT DO
-This is a working front-end demonstration. Products are saved in this browser's localStorage.
-The customer shop and admin dashboard will share products when opened from the same website
-origin/browser (for example, the same Live Server address).
+SUPABASE SETUP
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run the full supabase-setup.sql script.
+3. In Authentication, create and confirm the admin user. Then follow the final commented
+   SQL query in supabase-setup.sql to grant that user dashboard access.
+4. Copy the Project URL and the publishable (or anon) key from Project Settings > API into
+   supabase-config.js. Never put a service-role/secret key in this website.
+5. Host all website files together over HTTPS. Sign in at admin.html with the admin user's
+   Supabase Auth email and password.
 
-This ZIP alone does NOT create a secure public admin account, cloud database, or cloud image
-storage. If you publish it as a static website, product changes made on one device will NOT
-automatically appear for customers on other devices. To make the admin dashboard update the
-real public website from anywhere, connect a backend such as Supabase or Firebase, enable
-secure admin authentication, and deploy the site. Do not rely on the demo password for a
-public website.
+The setup script adds the sample shop products. Products previously saved only in this
+browser's localStorage are not automatically copied to Supabase.
+
+Until Supabase is configured, the shop page continues to use this browser's localStorage.
+The Supabase publishable/anon key is intended for browser use; Row Level Security in
+supabase-setup.sql restricts product changes and image uploads to explicitly authorized
+admin accounts.
 
 Customer accounts/login are NOT included.
