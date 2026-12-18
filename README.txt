@@ -5,6 +5,7 @@ WHAT IS INCLUDED
 - index.html: customer-facing product website.
 - admin.html: admin dashboard for adding, editing and deleting products.
 - style.css: responsive blue, white, black and gold design.
+- favicon.png: browser icon made from the supplied boutique image.
 - store.js / admin.js: product display and dashboard functions.
 - supabase-config.js: Supabase project URL and public key configuration.
 - supabase-setup.sql: products, admin authorization, storage, and access policies.
@@ -28,9 +29,10 @@ and appear on the shop page for all visitors.
 
 SUPABASE SETUP
 1. Create a Supabase project.
-2. In the Supabase SQL Editor, run the full supabase-setup.sql script.
-3. In Authentication, create and confirm the admin user. Then follow the final commented
-   SQL query in supabase-setup.sql to grant that user dashboard access.
+2. In Authentication, create and confirm the admin user whose ID is configured in
+   supabase-setup.sql.
+3. In the Supabase SQL Editor, run the full supabase-setup.sql script. It grants that user
+   dashboard access and returns an authorized status.
 4. Copy the Project URL and the publishable (or anon) key from Project Settings > API into
    supabase-config.js. Never put a service-role/secret key in this website.
 5. Host all website files together over HTTPS. Sign in at admin.html with the admin user's
